@@ -1,0 +1,13 @@
+// Power BI DAX Measures — Enterprise TMS Freight Audit & Network Optimization
+Total All-In Spend (USD) = SUM(project_data[total_billed_usd])
+Total Miles = SUM(project_data[distance_miles])
+All-In Cost per Mile (USD) = DIVIDE([Total All-In Spend (USD)], [Total Miles], 0)
+Linehaul Rate Variance (USD) = SUMX(project_data, project_data[billed_linehaul_usd] - project_data[contract_linehaul_usd])
+Total Accessorial Spend (USD) = SUM(project_data[accessorial_usd])
+Accessorial Share % = DIVIDE([Total Accessorial Spend (USD)], [Total All-In Spend (USD)], 0)
+Overall OTIF % = AVERAGE(project_data[otif_flag])
+Collect Loads = CALCULATE(COUNTROWS(project_data), project_data[freight_term] = "Collect")
+Spot Market Loads = CALCULATE(COUNTROWS(project_data), project_data[tender_type] = "Spot_Market")
+Spot Market Leakage % = DIVIDE([Spot Market Loads], [Collect Loads], 0)
+Avg Yard Dwell (Hours) = AVERAGE(project_data[dc_dwell_hours])
+Detention Frequency % = DIVIDE(CALCULATE(COUNTROWS(project_data), project_data[dc_dwell_hours] > 2.0), COUNTROWS(project_data), 0)
